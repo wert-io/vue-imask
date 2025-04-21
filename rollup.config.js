@@ -7,6 +7,7 @@ import pkg from './package.json' with { type: 'json' };
 
 
 const globals = {
+  ...Object.keys(pkg.dependencies),
   imask: 'IMask',
   vue: 'Vue',
   'vue-demi': 'VueDemi',
@@ -43,7 +44,7 @@ export default [
   },
   {
     input,
-    external: [...Object.keys(globals), 'imask'],
+    external: [...Object.keys(globals)],
     output: {
       format: 'esm',
       dir: 'esm',
