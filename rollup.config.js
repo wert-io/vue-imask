@@ -1,4 +1,5 @@
 import { babel } from '@rollup/plugin-babel';
+import multi from 'rollup-plugin-multi-input';
 import replace from '@rollup/plugin-replace';
 import { nodeResolve } from '@rollup/plugin-node-resolve';
 import commonjs from '@rollup/plugin-commonjs';
@@ -13,7 +14,7 @@ const globals = {
 };
 
 const extensions = ['.js', '.ts'];
-const input = 'src/index.ts';
+const input = ['src/**'];
 const commonPlugins = [
   nodeResolve({ extensions }),
   commonjs(),
@@ -21,7 +22,7 @@ const commonPlugins = [
     extensions,
     rootMode: 'upward',
     babelHelpers: 'runtime',
-    include: ['src/**'],
+    include: input,
   }),
 ];
 
@@ -53,6 +54,7 @@ export default [
         "import 'imask'": "import 'imask/esm'",
         delimiters: ['', ''],
       }),
+      multi(),
       ...commonPlugins,
     ]
   },
