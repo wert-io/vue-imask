@@ -1,5 +1,5 @@
 import { ref, watch, onMounted, onUnmounted, readonly } from 'vue-demi';
-import IMask from 'imask';
+import { I as IMask } from './input-Chb2pVE5.js';
 import { e as extractOptionsFromProps_1 } from './utils-DfWz6C_l.js';
 
 const VALUE_PROPS = ['typed', 'unmasked', 'value', 'modelValue'];

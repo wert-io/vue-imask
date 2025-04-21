@@ -1,4 +1,4 @@
-import IMask from 'imask';
+import { I as IMask } from './input-Chb2pVE5.js';
 import { isVue3 } from 'vue-demi';
 
 var directive = {

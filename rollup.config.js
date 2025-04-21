@@ -49,11 +49,11 @@ export default [
       dir: 'esm',
     },
     plugins: [
-      // replace({
-      //   "from 'imask'": "from 'imask/esm/imask'",
-      //   "import 'imask'": "import 'imask/esm'",
-      //   delimiters: ['', ''],
-      // }),
+      replace({
+        "from 'imask'": "from 'imask/esm/imask'",
+        "import 'imask'": "import 'imask/esm'",
+        delimiters: ['', ''],
+      }),
       multi(),
       ...commonPlugins,
     ]
