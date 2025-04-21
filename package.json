@@ -64,11 +64,10 @@
     "input",
     "mask"
   ],
-  "dependencies": {
-    "vue-demi": "^0.14.7"
-  },
   "peerDependencies": {
-    "vue": ">=2.7"
+    "vue": ">=2.7",
+    "imask": "^7.6.1",
+    "vue-demi": "^0.14.7"
   },
   "gitHead": "228f2a4dce7125d0c7156868fcb5364b4487c8e6",
   "devDependencies": {
@@ -87,7 +86,6 @@
     "cross-env": "^7.0.3",
     "eslint": "^8.57.0",
     "eslint-plugin-tsdoc": "^0.2.17",
-    "imask": "^7.6.1",
     "rollup": "^4.17.2",
     "rollup-plugin-multi-input": "^1.4.1",
     "tsx": "3.12",
