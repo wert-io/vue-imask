@@ -1,7 +1,6 @@
-import 'imask/esm';
-export { default as IMask } from 'imask/esm/imask';
+import require$$1 from 'imask';
+export { default as IMask } from 'imask';
 import require$$0 from 'vue-demi';
-import require$$1 from 'imask/esm/imask';
 
 var commonjsGlobal = typeof globalThis !== 'undefined' ? globalThis : typeof window !== 'undefined' ? window : typeof global !== 'undefined' ? global : typeof self !== 'undefined' ? self : {};
 
