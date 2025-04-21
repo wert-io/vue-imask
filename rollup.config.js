@@ -7,7 +7,6 @@ import pkg from './package.json' with { type: 'json' };
 
 
 const globals = {
-  imask: 'IMask',
   vue: 'Vue',
   'vue-demi': 'VueDemi',
   '@vue/composition-api': 'vueCompositionApi',
@@ -41,23 +40,17 @@ export default [
     },
     plugins: commonPlugins,
   },
-  {
-    input,
-    external: [...Object.keys(globals), 'imask/esm', 'imask/esm/imask'],
-    output: {
-      format: 'esm',
-      dir: 'esm',
-    },
-    plugins: [
-      replace({
-        "from 'imask'": "from 'imask/esm/imask'",
-        "import 'imask'": "import 'imask/esm'",
-        delimiters: ['', ''],
-      }),
-      multi.default(),
-      ...commonPlugins,
-    ]
-  },
+  // {
+  //   input,
+  //   external: [...Object.keys(globals)],
+  //   output: {
+  //     format: 'esm',
+  //     dir: 'esm',
+  //   },
+  //   plugins: [
+  //     ...commonPlugins,
+  //   ]
+  // },
   {
     input: 'src/index.ts',
     external: Object.keys(globals),

@@ -2,8 +2,6 @@ import { type FactoryOpts } from 'imask';
 import { h, watch, toRef, defineComponent, PropType } from 'vue-demi';
 import props from './props';
 import useIMask, { type ComposableParams } from './composable';
-import { extractOptionsFromProps } from './utils';
-
 
 export
 type MaskProps = FactoryOpts & {
@@ -12,10 +10,6 @@ type MaskProps = FactoryOpts & {
   unmasked: string,
   typed: any,
 }
-
-// order does matter = priority
-const VALUE_PROPS = ['typed', 'unmasked', 'value', 'modelValue'] as const; 
-
 
 export default defineComponent<MaskProps>({
   name: 'imask-input',
@@ -50,7 +44,7 @@ export default defineComponent<MaskProps>({
   ],
 
   setup (props, { attrs, emit }) {
-    const { el, mask, masked, unmasked, typed } = useIMask(extractOptionsFromProps(props as MaskProps, VALUE_PROPS) as FactoryOpts, {
+    const { el, mask, masked, unmasked, typed } = useIMask(props as FactoryOpts, {
       emit,
       onAccept: (event?: InputEvent) => {
         // emit more events

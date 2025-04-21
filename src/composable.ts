@@ -1,5 +1,6 @@
 import { ref, readonly, isRef, watch, onMounted, onUnmounted, type DeepReadonly, type Ref } from 'vue-demi';
 import IMask, { type FactoryOpts, type InputMaskElement, type InputMask } from 'imask';
+import { extractOptionsFromProps } from './utils';
 
 export
 type ComposableEmitEventBase = 'accept' | 'complete';
@@ -25,6 +26,7 @@ type ComposableParams<Opts extends FactoryOpts> = {
   defaultTypedValue?: InputMask<Opts>['typedValue'],
 }
 
+const VALUE_PROPS = ['typed', 'unmasked', 'value', 'modelValue']; 
 export default
 function useIMask<
   MaskElement extends InputMaskElement,
@@ -38,7 +40,6 @@ function useIMask<
   unmasked: Ref<InputMask<Opts>['unmaskedValue']>,
   typed: Ref<InputMask<Opts>['typedValue']>,
 } {
-  const _props = (isRef(props) ? props : ref(props)) as Ref<Opts>;
   const el: Ref<MaskElement | undefined> = ref();
   const mask: Ref<InputMask<Opts> | undefined> = ref();
   const masked: Ref<InputMask<Opts>['value']> = ref('');
@@ -113,7 +114,7 @@ function useIMask<
 
   function _initMask () {
     $el = el.value;
-    const $props = _props.value;
+    const $props = extractOptionsFromProps(props, VALUE_PROPS) as any;
 
     if (!$el || !$props?.mask) return;
 
@@ -140,9 +141,12 @@ function useIMask<
   onMounted(_initMask);
   onUnmounted(_destroyMask);
 
-  watch([el, _props], () => {
+  watch([el, ...Object
+    .keys(props)
+    .filter(prop => !VALUE_PROPS.includes(prop))
+    .map(prop => () => props[prop])], () => {
     const $newEl = el.value;
-    const $props = _props.value;
+    const $props = extractOptionsFromProps(props, VALUE_PROPS) as any;
 
     if (!$props?.mask || $newEl !== $el) _destroyMask();
     if ($newEl) {
