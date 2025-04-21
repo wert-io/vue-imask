@@ -1,10 +1,9 @@
-import 'imask/esm';
-export { default as IMask } from 'imask/esm/imask';
+import IMask from 'imask';
+export { default as IMask } from 'imask';
 import { g as getDefaultExportFromCjs } from './utils-DfWz6C_l.js';
 import require$$0 from 'vue-demi';
-import { c as component3Composition, b as component2 } from './component2-CmM1hvKK.js';
-import require$$1 from 'imask/esm/imask';
-export { u as useIMask } from './composable-DjeFGwRs.js';
+import { c as component3Composition, b as component2 } from './component2-pqfoqEtx.js';
+export { u as useIMask } from './composable-D_ls4zZ6.js';
 export { p as IMaskProps } from './props-BIn8m4Kk.js';
 
 var component$1 = {};
@@ -25,7 +24,7 @@ var directive$1 = {};
 
   var _a;
   exports.__esModule = true;
-  var imask_1 = require$$1;
+  var imask_1 = IMask;
   var vue_demi_1 = require$$0;
   exports["default"] = (_a = {
     name: 'imask'
