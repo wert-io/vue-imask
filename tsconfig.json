@@ -5,7 +5,6 @@
     "rootDir": "src",
     "declaration": true,
     "declarationMap": true,
-    "declarationDir": "esm",
     "strict": false
   }
 }
