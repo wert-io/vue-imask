@@ -1,8 +1,8 @@
 import { defineComponent, toRef, watch, h } from 'vue-demi';
 import { p as props } from './props-BIn8m4Kk.js';
-import { u as useIMask } from './composable-DjeFGwRs.js';
+import { u as useIMask } from './composable-D_ls4zZ6.js';
 import './utils-DfWz6C_l.js';
-import 'imask/esm';
+import 'imask';
 
 var component3Composition = defineComponent({
   name: 'imask-input',
