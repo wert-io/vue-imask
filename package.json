@@ -5,7 +5,7 @@
   "version": "7.6.1",
   "description": "Vue input mask",
   "main": "dist/vue-imask.js",
-  "module": "src/index.js",
+  "module": "esm/index.js",
   "type": "module",
   "types": "index.d.ts",
   "repository": "https://github.com/uNmAnNeR/imaskjs/tree/master/packages/vue-imask",
@@ -16,8 +16,40 @@
   ],
   "exports": {
     ".": {
+      "types": "./esm/index.d.ts",
+      "import": "./esm/index.js",
       "require": "./dist/vue-imask.cjs",
       "default": "./dist/vue-imask.js"
+    },
+    "./esm": {
+      "types": "./esm/index.d.ts",
+      "default": "./esm/index.js"
+    },
+    "./esm/*": {
+      "types": "./esm/*.d.ts",
+      "default": "./esm/*.js"
+    },
+    "./esm/*.js": {
+      "types": "./esm/*.d.ts",
+      "default": "./esm/*.js"
+    },
+    "./*": {
+      "types": "./esm/*.d.ts",
+      "default": "./esm/*.js"
+    },
+    "./*.js": {
+      "types": "./esm/*.d.ts",
+      "default": "./esm/*.js"
+    }
+  },
+  "typesVersions": {
+    ">=4.2": {
+      "*": [
+        "esm/*"
+      ],
+      "esm/*": [
+        "esm/*"
+      ]
     }
   },
   "scripts": {

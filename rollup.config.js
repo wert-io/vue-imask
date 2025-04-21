@@ -1,5 +1,4 @@
 import { babel } from '@rollup/plugin-babel';
-import multi from 'rollup-plugin-multi-input';
 import replace from '@rollup/plugin-replace';
 import { nodeResolve } from '@rollup/plugin-node-resolve';
 import commonjs from '@rollup/plugin-commonjs';
@@ -7,13 +6,14 @@ import pkg from './package.json' with { type: 'json' };
 
 
 const globals = {
+  imask: 'IMask',
   vue: 'Vue',
   'vue-demi': 'VueDemi',
   '@vue/composition-api': 'vueCompositionApi',
 };
 
 const extensions = ['.js', '.ts'];
-const input = ['src/**'];
+const input = 'src/index.ts';
 const commonPlugins = [
   nodeResolve({ extensions }),
   commonjs(),
@@ -21,7 +21,7 @@ const commonPlugins = [
     extensions,
     rootMode: 'upward',
     babelHelpers: 'runtime',
-    include: input,
+    include: ['src/**'],
   }),
 ];
 
@@ -40,17 +40,23 @@ export default [
     },
     plugins: commonPlugins,
   },
-  // {
-  //   input,
-  //   external: [...Object.keys(globals)],
-  //   output: {
-  //     format: 'esm',
-  //     dir: 'esm',
-  //   },
-  //   plugins: [
-  //     ...commonPlugins,
-  //   ]
-  // },
+  {
+    input,
+    external: [...Object.keys(globals), 'imask/esm', 'imask/esm/imask'],
+    output: {
+      format: 'esm',
+      dir: 'esm',
+    },
+    plugins: [
+      replace({
+        "from 'imask'": "from 'imask/esm/imask'",
+        "import 'imask'": "import 'imask/esm'",
+        delimiters: ['', ''],
+        preventAssignment: true,
+      }),
+      ...commonPlugins,
+    ]
+  },
   {
     input: 'src/index.ts',
     external: Object.keys(globals),
