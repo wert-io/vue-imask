@@ -54,7 +54,7 @@
   },
   "scripts": {
     "lint": "eslint src",
-    "build": "rollup -c",
+    "build": "tsc --emitDeclarationOnly && rollup -c",
     "watch": "rollup -c -w"
   },
   "keywords": [
