@@ -67,6 +67,10 @@
   "peerDependencies": {
     "vue": ">=2.7"
   },
+  "dependencies": {
+    "imask": "^7.6.1",
+    "vue-demi": "^0.14.7"
+  },
   "gitHead": "228f2a4dce7125d0c7156868fcb5364b4487c8e6",
   "devDependencies": {
     "@babel/plugin-transform-runtime": "^7.24.3",
@@ -88,8 +92,6 @@
     "rollup-plugin-multi-input": "^1.4.1",
     "tsx": "3.12",
     "typescript": "^4.9.5",
-    "vue": "^2.7.16",
-    "imask": "^7.6.1",
-    "vue-demi": "^0.14.7"
+    "vue": "^2.7.16"
   }
 }
