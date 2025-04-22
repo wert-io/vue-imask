@@ -1,5 +1,5 @@
 import { Vue2 } from 'vue-demi';
-import { I as IMask } from './input-Chb2pVE5.js';
+import IMask from 'imask/esm/imask';
 import { p as props } from './props-BIn8m4Kk.js';
 import { e as extractOptionsFromProps_1 } from './utils-DfWz6C_l.js';
 

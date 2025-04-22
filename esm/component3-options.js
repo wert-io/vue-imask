@@ -1,4 +1,4 @@
-import { I as IMask } from './input-Chb2pVE5.js';
+import IMask from 'imask/esm/imask';
 import { defineComponent, h } from 'vue-demi';
 import { p as props } from './props-BIn8m4Kk.js';
 import { e as extractOptionsFromProps_1 } from './utils-DfWz6C_l.js';
