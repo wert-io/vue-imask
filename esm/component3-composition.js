@@ -1,10 +1,10 @@
 import { defineComponent, toRef, watch, h } from 'vue-demi';
-import { p as props } from './props-BIn8m4Kk.js';
-import { u as useIMask } from './composable-DjeFGwRs.js';
-import './utils-DfWz6C_l.js';
-import 'imask/esm';
+import props from './props.js';
+import useIMask from './composable.js';
+import 'imask/esm/imask';
+import './utils.js';
 
-var component3Composition = defineComponent({
+var Component3 = defineComponent({
   name: 'imask-input',
   inheritAttrs: false,
   props: {
@@ -74,4 +74,4 @@ var component3Composition = defineComponent({
   }
 });
 
-export { component3Composition as default };
+export { Component3 as default };

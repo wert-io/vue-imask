@@ -1,9 +1,9 @@
 import { Vue2 } from 'vue-demi';
 import IMask from 'imask/esm/imask';
-import { p as props } from './props-BIn8m4Kk.js';
-import { e as extractOptionsFromProps_1 } from './utils-DfWz6C_l.js';
+import props from './props.js';
+import { extractOptionsFromProps } from './utils.js';
 
-var component2 = Vue2?.extend({
+var Component2 = Vue2?.extend({
   name: 'imask-input',
   data() {
     return {};
@@ -35,7 +35,7 @@ var component2 = Vue2?.extend({
   },
   computed: {
     maskOptions() {
-      return extractOptionsFromProps_1(this.$props, ['value', 'unmask']);
+      return extractOptionsFromProps(this.$props, ['value', 'unmask']);
     }
   },
   watch: {
@@ -98,4 +98,4 @@ var component2 = Vue2?.extend({
   }
 });
 
-export { component2 as default };
+export { Component2 as default };
