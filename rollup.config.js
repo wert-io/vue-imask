@@ -14,7 +14,7 @@ const globals = {
 };
 
 const extensions = ['.js', '.ts'];
-const input = ['src/**'];
+const input = ['src/**/*.ts', 'src/**/*.js', '!src/**/*.d.ts', '!src/**/*.d.ts.map'];
 const commonPlugins = [
   nodeResolve({ extensions }),
   commonjs(),
@@ -53,8 +53,15 @@ export default [
         "from 'imask'": "from 'imask/esm/imask'",
         "import 'imask'": "import 'imask/esm'",
         delimiters: ['', ''],
+        preventAssignment: true,
       }),
-      multi(),
+      multi({
+        transformOutputPath: (output, input) => {
+          // Skip .d.ts.map files
+          if (input.endsWith('.d.ts.map')) return false;
+          return output;
+        }
+      }),
       ...commonPlugins,
     ]
   },
