@@ -53,15 +53,8 @@ export default [
         "from 'imask'": "from 'imask/esm/imask'",
         "import 'imask'": "import 'imask/esm'",
         delimiters: ['', ''],
-        preventAssignment: true,
       }),
-      multi({
-        transformOutputPath: (output, input) => {
-          // Skip .d.ts.map files
-          if (input.endsWith('.d.ts.map')) return false;
-          return output;
-        }
-      }),
+      multi(),
       ...commonPlugins,
     ]
   },
