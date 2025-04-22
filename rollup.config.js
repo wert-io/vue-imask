@@ -14,7 +14,7 @@ const globals = {
 };
 
 const extensions = ['.js', '.ts'];
-const input = ['src/**/*.ts', 'src/**/*.js', '!src/**/*.d.ts', '!src/**/*.d.ts.map'];
+const input = ['src/**'];
 const commonPlugins = [
   nodeResolve({ extensions }),
   commonjs(),
