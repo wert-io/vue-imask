@@ -1,6 +1,6 @@
 import { ref, watch, onMounted, onUnmounted, readonly } from 'vue-demi';
 import IMask from 'imask/esm/imask';
-import { e as extractOptionsFromProps_1 } from './utils-DfWz6C_l.js';
+import { extractOptionsFromProps } from './utils.js';
 
 const VALUE_PROPS = ['typed', 'unmasked', 'value', 'modelValue'];
 function useIMask(props, _temp) {
@@ -74,7 +74,7 @@ function useIMask(props, _temp) {
   watch(typed, updateTypedValue);
   function _initMask() {
     $el = el.value;
-    const $props = extractOptionsFromProps_1(props, VALUE_PROPS);
+    const $props = extractOptionsFromProps(props, VALUE_PROPS);
     if (!$el || !$props?.mask) return;
     mask.value = IMask($el, $props);
     if (defaultValue !== undefined) masked.value = defaultValue;
@@ -94,7 +94,7 @@ function useIMask(props, _temp) {
   onUnmounted(_destroyMask);
   watch([el, ...Object.keys(props).filter(prop => !VALUE_PROPS.includes(prop)).map(prop => () => props[prop])], () => {
     const $newEl = el.value;
-    const $props = extractOptionsFromProps_1(props, VALUE_PROPS);
+    const $props = extractOptionsFromProps(props, VALUE_PROPS);
     if (!$props?.mask || $newEl !== $el) _destroyMask();
     if ($newEl) {
       if (!mask.value) {

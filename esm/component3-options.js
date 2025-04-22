@@ -1,7 +1,7 @@
 import IMask from 'imask/esm/imask';
 import { defineComponent, h } from 'vue-demi';
-import { p as props } from './props-BIn8m4Kk.js';
-import { e as extractOptionsFromProps_1 } from './utils-DfWz6C_l.js';
+import props from './props.js';
+import { extractOptionsFromProps } from './utils.js';
 
 // order does matter = priority
 const VALUE_PROPS = ['typed', 'unmasked', 'value', 'modelValue'];
@@ -42,7 +42,7 @@ var component3Options = defineComponent({
   },
   computed: {
     maskOptions() {
-      return extractOptionsFromProps_1(this.$props, VALUE_PROPS);
+      return extractOptionsFromProps(this.$props, VALUE_PROPS);
     }
   },
   watch: {
